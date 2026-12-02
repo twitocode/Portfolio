@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { Education, Point } from "#lib/types.js";
 	import * as Card from "#lib/components/ui/card/index.js";
+	import type { Education, Point } from "#lib/types.js";
 
-	const { education } = $props<{ education: Education }>();
+	const { education }: { education: Education } = $props();
 </script>
 
 {#snippet educationPoint(point: Point)}
@@ -24,8 +24,9 @@
 			class={["flex flex-col justify-center", education.program ? "space-y-4" : "space-y-1"]}
 		>
 			<span class="flex flex-col space-y-1">
-				<span class="font-space-mono flex items-center space-x-3"
-					><education.icon class="text-xl" />
+				<span class="font-space-mono flex items-center space-x-3">
+					<img src={education.imageUrl} alt="" class="max-h-5 min-h-5" />
+
 					<span class="sm:text-md text-sm lg:text-lg xl:text-xl">{education.name}</span></span
 				>
 				<span class="text-primary italic">{education.program}</span>

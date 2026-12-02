@@ -10,7 +10,7 @@
 			program: "Honours Computer Science",
 			startDate: "Sept 2025",
 			graduationDate: "Present",
-			icon: IconSchoolOutline,
+			imageUrl: "/education/mcmaster.png",
 			points: [
 				{
 					content: "GPA - 3.78"
@@ -21,7 +21,7 @@
 			name: "Bishop Ryan Catholic Secondary School",
 			startDate: "Sept 2021",
 			graduationDate: "June 2025",
-			icon: IconSchoolOutline,
+			imageUrl: "/education/bishop_ryan_css.png",
 			points: [
 				{
 					content: `HWCDSB Director's Award Winner`

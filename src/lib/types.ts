@@ -7,17 +7,19 @@ export type StackItem = {
 	icon?: Component<SvelteHTMLElements["svg"]>;
 };
 
+export type LinkItem = {
+	url: string;
+	alt: string;
+	icon?: Component<SvelteHTMLElements["svg"]>;
+};
+
 export type Project = {
 	title: string;
 	summary: string;
 	image: string;
 	stack: StackItem[];
 	status: "completed" | "in-progress";
-	links: {
-		url: string;
-		alt: string;
-		icon?: Component<SvelteHTMLElements["svg"]>;
-	}[];
+	links: LinkItem[];
 };
 
 export type Hackathon = {
@@ -36,6 +38,7 @@ export type Experience = {
 	startDate: string;
 	points: Point[];
 	endDate?: string;
+	links?: LinkItem[];
 };
 
 export type Point = {
@@ -48,7 +51,7 @@ export type Education = {
 	graduationDate: string;
 	points: Point[];
 	program?: string;
-	icon: Component<SvelteHTMLElements["svg"]>;
+	imageUrl: string;
 };
 
 export type Skill = {

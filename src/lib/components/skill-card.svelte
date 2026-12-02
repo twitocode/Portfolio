@@ -4,7 +4,7 @@
 	import Badge from "./ui/badge/badge.svelte";
 	import { badgeColorMap } from "#lib/utils.js";
 
-	const { skill } = $props<{ skill: Skill }>();
+	const { skill }: { skill: Skill } = $props();
 </script>
 
 <Card.Root class="h-full w-full gap-2 space-y-0 rounded-lg border-0">

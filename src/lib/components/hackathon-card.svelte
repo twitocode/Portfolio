@@ -2,7 +2,8 @@
 	import * as Card from "#lib/components/ui/card/index.js";
 	import type { Hackathon, Point } from "#lib/types.js";
 	import { Link } from "@lucide/svelte";
-	const { hackathon } = $props<{ hackathon: Hackathon }>();
+
+	const { hackathon }: { hackathon: Hackathon } = $props();
 </script>
 
 {#snippet hackathonPoint(point: Point)}

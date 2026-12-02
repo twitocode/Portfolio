@@ -1,29 +1,46 @@
 <script lang="ts">
 	import ExperienceCard from "#lib/components/experience.card.svelte";
 	import type { Experience } from "#lib/types.js";
+	import IconGithub from "~icons/mdi/github";
+	import IconWeb from "~icons/mdi/web";
 
 	const experiences = $state<Experience[]>([
 		{
-			title: "Web Developer",
-			organization: "McMaster Computer Science Society",
-			startDate: "October 2026",
+			title: "Software Developer",
+			organization: "Google Developer Group",
+			startDate: "September 2026",
 			points: [
 				{
-					content: "Web Developer"
+					content: "Built Sentinel's Python MCP server and tools for agentic PR security reviews."
 				}
 			],
-			imageUrl: "experience/css.webp"
+			imageUrl: "/experience/gdg.webp",
+			links: [
+				{
+					url: "https://github.com/DSC-McMaster-U/sentinel",
+					alt: "Source Code",
+					icon: IconGithub
+				}
+			]
 		},
 		{
-			title: "",
-			organization: "Google Developer Club McMaster",
-			startDate: "October 2026",
+			title: "Web Developer",
+			organization: "McMaster Computer Science Society",
+			startDate: "September 2026",
 			points: [
 				{
-					content: "Software Engineer"
+					content:
+						"Built and maintained the society's public web platform using Next.js and TypeScript."
 				}
 			],
-			imageUrl: "experience/gdg.webp"
+			imageUrl: "/experience/css.webp",
+			links: [
+				{
+					url: "https://mcmastercss.com",
+					alt: "Website",
+					icon: IconWeb
+				}
+			]
 		}
 	]);
 </script>

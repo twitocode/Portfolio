@@ -3,32 +3,28 @@
 	import * as Card from "#lib/components/ui/card/index.js";
 	import type { Project } from "#lib/types.js";
 	import { badgeColorMap } from "#lib/utils.js";
-	import IconCheckDecagram from "~icons/mdi/check-decagram";
-	import IconClockOutline from "~icons/mdi/clock-outline";
 
-	const { project } = $props<{ project: Project }>();
+	const { project }: { project: Project } = $props();
 </script>
 
 <Card.Root class="rounded-lg border-0">
 	<Card.Header>
 		<Card.Title class="font-space-mono flex items-center justify-between text-xl ">
 			<span>{project.title}</span>
-     <div class="flex pointer-coarse:gap-4 gap-2">
-       {#each project.links as link}
-			<a
-				class="text-accent hover:text-accent flex items-center space-x-1 hover:underline"
-				href={link.url}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				<link.icon />
-
-			</a>
-		{/each}
-     </div>
+			<div class="flex gap-2 pointer-coarse:gap-4">
+				{#each project.links as link}
+					<a
+						class="text-accent hover:text-accent flex items-center space-x-1 hover:underline"
+						href={link.url}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<link.icon />
+					</a>
+				{/each}
+			</div>
 		</Card.Title>
 		<Card.Description>{project.summary}</Card.Description>
-		
 	</Card.Header>
 	<Card.Content>
 		<img src={project.image} alt="{project.image}'s Image" class="aspect-video object-cover" />
