@@ -25,12 +25,12 @@
 
 	let pages = [
 		"Home",
+		"About",
 		"Projects",
 		"Experience",
+		"Education",
 		"Skills",
 		"Hackathons",
-		"Education",
-		"About",
 		"Contact"
 	];
 
@@ -54,9 +54,11 @@
 	{#key data.url}
 		<div class="relative z-10 flex h-full w-full items-center justify-center">
 			<div
-				class="flex w-full flex-col items-start space-y-2 p-4 drop-shadow-[0_24px_60px_rgba(1,1,4,0.85)] sm:w-9/10 md:w-7/8 lg:w-7/10 xl:w-6/10"
+				class="flex w-full flex-col items-start space-y-2 p-4 sm:w-9/10 md:w-7/8 lg:w-7/10 xl:w-6/10"
 			>
-				<div class="bg-secondary text-primary w-full rounded-t-3xl px-4 py-8 md:w-10/12">
+				<div
+					class="bg-secondary text-primary w-full rounded-t-3xl px-4 py-8 shadow-[0_24px_60px_rgba(1,1,4,0.85)] md:w-10/12"
+				>
 					<h1 class="flex items-center justify-between">
 						<span class="font-playwrite-it-moderna text-3xl font-medium md:text-5xl lg:text-6xl"
 							>toheeb eji ⋆˚✿˖°</span
@@ -65,7 +67,7 @@
 					</h1>
 				</div>
 				<div
-					class="bg-secondary rounded-t-0 h-3/5 w-full space-y-2 rounded-b-3xl p-2 md:rounded-tr-3xl"
+					class="bg-secondary rounded-t-0 h-3/5 w-full space-y-2 rounded-b-3xl p-2 shadow-[0_24px_60px_rgba(1,1,4,0.85)] md:rounded-tr-3xl"
 				>
 					<!-- navbar -->
 					<DesktopSidebar {pages} {selected} />

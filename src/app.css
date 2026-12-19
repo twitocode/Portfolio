@@ -18,8 +18,24 @@
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
+		scrollbar-width: thin;
+		scrollbar-color: rgb(118 131 214 / 0.35) transparent;
 	}
 	body {
 		@apply bg-background text-foreground;
+	}
+	::-webkit-scrollbar {
+		width: 6px;
+		height: 6px;
+	}
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	::-webkit-scrollbar-thumb {
+		background: rgb(118 131 214 / 0.3);
+		border-radius: 9999px;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: rgb(118 131 214 / 0.55);
 	}
 }

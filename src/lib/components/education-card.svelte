@@ -27,7 +27,7 @@
 				<span class="font-space-mono flex items-center space-x-3">
 					<img src={education.imageUrl} alt="" class="max-h-5 min-h-5" />
 
-					<span class="sm:text-md text-sm lg:text-lg xl:text-xl">{education.name}</span></span
+					<span class="sm:text-md text-sm lg:text-lg xl:text-xl tracking-tighter">{education.name}</span></span
 				>
 				<span class="text-primary italic">{education.program}</span>
 			</span>

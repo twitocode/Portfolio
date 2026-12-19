@@ -13,7 +13,7 @@
 	<div class="flex h-full w-full items-center justify-center">
 		<img
 			src={saturn}
-			class="size-40 rounded-lg shadow-lg md:size-80 lg:size-100"
+			class="size-40 rounded-lg mix-blend-screen md:size-80 lg:size-100"
 			alt="Saturn GIF"
 			fetchpriority="high"
 		/>

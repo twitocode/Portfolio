@@ -13,8 +13,11 @@
 	} from "@embedpdf/plugin-selection/svelte";
 	import { Viewport } from "@embedpdf/plugin-viewport/svelte";
 	import { useZoom, ZoomGestureWrapper } from "@embedpdf/plugin-zoom/svelte";
-	import { Copy, Download, Minus, Plus } from "@lucide/svelte";
 	import { MediaQuery } from "svelte/reactivity";
+	import IconCopy from "~icons/mdi/content-copy";
+	import IconDownload from "~icons/mdi/download";
+	import IconMinus from "~icons/mdi/minus";
+	import IconPlus from "~icons/mdi/plus";
 
 	interface Props {
 		documentId: string;
@@ -41,11 +44,11 @@
 				class="rounded-md p-1.5 hover:bg-white/10 disabled:opacity-30"
 				aria-label="Zoom out"
 			>
-				<Minus size={16} />
+				<IconMinus class="size-4" />
 			</button>
 			<button
 				class="font-space-mono w-12 text-center text-xs tabular-nums"
-				onclick={(e) => zoom.state.zoomLevel = 1}
+				onclick={(e) => (zoom.state.zoomLevel = 1)}
 			>
 				{Math.round(zoom.state.currentZoomLevel * 100)}%
 			</button>
@@ -55,7 +58,7 @@
 				class="rounded-md p-1.5 hover:bg-white/10 disabled:opacity-30"
 				aria-label="Zoom in"
 			>
-				<Plus size={16} />
+				<IconPlus class="size-4" />
 			</button>
 		</div>
 		<button
@@ -64,7 +67,7 @@
 			class="bg-primary hover:bg-primary/50 inline-flex items-center gap-2 rounded-md px-2.5 py-1.5 text-sm font-medium text-white shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-30"
 			aria-label="Download PDF"
 		>
-			<Download size={16} />
+			<IconDownload class="size-4" />
 			<span class="hidden sm:inline">Download PDF</span>
 		</button>
 	</div>
@@ -82,7 +85,7 @@
 					class="bg-secondary pointer-events-auto absolute left-0 inline-flex items-center gap-1.5 rounded-md border border-[#303030] px-2 py-1 text-xs text-white shadow-lg hover:bg-[#303030]
 						{placement.suggestTop ? '-top-9' : 'top-[calc(100%+0.5rem)]'}"
 				>
-					<Copy size={14} />
+					<IconCopy class="size-3.5" />
 					Copy
 				</button>
 			</div>

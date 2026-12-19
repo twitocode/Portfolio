@@ -12,6 +12,18 @@ export type WithoutChildren<T> = T extends { children?: any } ? Omit<T, "childre
 export type WithoutChildrenOrChild<T> = WithoutChildren<WithoutChild<T>>;
 export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?: U | null };
 
+export const themeBadgePalette = [
+	"bg-[#7683d6]/18 text-[#c5ccf7] border-[#7683d6]/35 hover:bg-[#7683d6]/28",
+	"bg-[#5c78c8]/18 text-[#b7cbf5] border-[#5c78c8]/35 hover:bg-[#5c78c8]/28",
+	"bg-[#8e86dc]/18 text-[#d2cdf8] border-[#8e86dc]/35 hover:bg-[#8e86dc]/28",
+	"bg-[#6b7ba8]/20 text-[#c5cfe8] border-[#6b7ba8]/35 hover:bg-[#6b7ba8]/30",
+	"bg-[#5663b8]/22 text-[#bcc5f2] border-[#5663b8]/38 hover:bg-[#5663b8]/32"
+] as const;
+
+export function getThemeBadgeClass(index: number): string {
+	return themeBadgePalette[index % themeBadgePalette.length];
+}
+
 export const badgeColorMap: Record<string, string> = {
 	purple: "bg-purple-500 hover:bg-purple-600 text-white",
 	cyan: "bg-cyan-500 hover:bg-cyan-600 text-white",

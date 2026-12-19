@@ -71,7 +71,7 @@
 			title: "Serene",
 			summary: "A mental health platform for university and college students.",
 			image: "/projects/serene.webp",
-			status: "in-progress",
+			status: "completed",
 			stack: [
 				{ tag: ".NET", colour: "purple", icon: IconDotNet },
 				{ tag: "PostgreSQL", colour: "sky", icon: IconPostgres },
@@ -95,14 +95,14 @@
 		{
 			title: "Toretto",
 			summary:
-				"An AI powered app that helps family members watch over their elderly relatives. (Machacks 2026)",
+				"An AI powered app that helps family members watch over their elderly relatives. (MacHacks 2026)",
 			image: "/projects/toretto.webp",
 			status: "completed",
 			stack: [
 				{ tag: "React Native", colour: "blue_light", icon: IconReact },
 				{ tag: "FastAPI", colour: "emerald", icon: IconFastAPI },
 				{ tag: "PyTorch", colour: "orange", icon: IconPytorch },
-				{ tag: "NumPY", colour: "teal", icon: IconNumpy }
+				{ tag: "NumPy", colour: "teal", icon: IconNumpy }
 			],
 			links: [
 				{
@@ -119,7 +119,7 @@
 		},
 		{
 			title: "Waypoint",
-			summary: "AI-Powered Search and Rescue Prediction System. (Deltahacks 2026).",
+			summary: "AI-Powered Search and Rescue Prediction System. (DeltaHacks 2026).",
 			image: "/projects/waypoint.webp",
 			status: "completed",
 			stack: [
@@ -222,7 +222,7 @@
 <section
 	class="to-primary from-background bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-y-2.25 overflow-auto rounded-2xl p-2 md:grid-cols-2 md:gap-2.25"
 >
-	{#each projects as project}
+	{#each projects as project (project.title)}
 		<ProjectCard {project} />
 	{/each}
 </section>

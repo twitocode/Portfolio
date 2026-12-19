@@ -1,11 +1,21 @@
 <script lang="ts">
-	import { X } from "@lucide/svelte";
+	import type { Snippet } from "svelte";
 	import { cubicIn, cubicOut } from "svelte/easing";
 	import type { TransitionConfig } from "svelte/transition";
 	import { fade } from "svelte/transition";
+	import IconClose from "~icons/mdi/close";
 	import ResumeEngine from "./resume-engine.svelte";
 
+	interface Props {
+		trigger?: Snippet<[() => void]>;
+	}
+
+	let { trigger }: Props = $props();
 	let open = $state(false);
+
+	function openModal() {
+		open = true;
+	}
 
 	function dropIn(node: Element, { duration = 450, easing = cubicOut } = {}): TransitionConfig {
 		const distance = node.getBoundingClientRect().bottom;
@@ -19,10 +29,14 @@
 
 <svelte:window onkeydown={(e) => open && e.key === "Escape" && (open = false)} />
 
-<button type="button" onclick={() => (open = true)} class="cursor-pointer">
-	Check out my
-	<span class="underline underline-offset-8 hover:opacity-50">Resume</span>
-</button>
+{#if trigger}
+	{@render trigger(openModal)}
+{:else}
+	<button type="button" onclick={openModal} class="cursor-pointer">
+		Check out my
+		<span class="underline underline-offset-8 hover:opacity-50">Resume</span>
+	</button>
+{/if}
 
 {#if open}
 	<div
@@ -45,7 +59,7 @@
 				class="absolute -top-10 right-0 rounded-md p-1.5 text-white hover:bg-white/10"
 				aria-label="Close resume"
 			>
-				<X size={20} />
+				<IconClose class="size-5" />
 			</button>
 			<ResumeEngine />
 		</div>

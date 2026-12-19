@@ -7,7 +7,7 @@
 	const schools = $state<Array<Education>>([
 		{
 			name: "McMaster University",
-			program: "Honours Computer Science",
+			program: "Honours Computer Science & Minor in Statistics",
 			startDate: "Sept 2025",
 			graduationDate: "Present",
 			imageUrl: "/education/mcmaster.png",
