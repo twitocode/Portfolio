@@ -1,5 +1,6 @@
 <script lang="ts">
 	import DesktopSidebar from "#lib/components/desktop-sidebar.svelte";
+	import DitherBackground from "#lib/components/dither-background.svelte";
 	import MobileSidebar from "#lib/components/mobile-sidebar.svelte";
 	import { dev } from "$app/env";
 	import { page } from "$app/state";
@@ -48,11 +49,12 @@
 	<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 </svelte:head>
 
-<div class="dark font-inter bg-background h-screen w-screen overflow-hidden text-white">
+<div class="dark font-inter bg-background relative h-screen w-screen overflow-hidden text-white">
+	<DitherBackground />
 	{#key data.url}
-		<div class="dot bg-grid flex h-full w-full items-center justify-center">
+		<div class="relative z-10 flex h-full w-full items-center justify-center">
 			<div
-				class="flex w-full flex-col items-start space-y-2 p-4 sm:w-9/10 md:w-7/8 lg:w-7/10 xl:w-6/10"
+				class="flex w-full flex-col items-start space-y-2 p-4 drop-shadow-[0_24px_60px_rgba(1,1,4,0.85)] sm:w-9/10 md:w-7/8 lg:w-7/10 xl:w-6/10"
 			>
 				<div class="bg-secondary text-primary w-full rounded-t-3xl px-4 py-8 md:w-10/12">
 					<h1 class="flex items-center justify-between">
