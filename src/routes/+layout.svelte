@@ -50,6 +50,7 @@
 	let selected = $derived(page.url.pathname.split("/")[1] || "home");
 
 	let headerShell: HTMLDivElement | undefined = $state();
+	let navShell: HTMLDivElement | undefined = $state();
 	let bodyShell: HTMLDivElement | undefined = $state();
 	let sparkleEl: HTMLSpanElement | undefined = $state();
 	let ringEl: HTMLSpanElement | undefined = $state();
@@ -72,7 +73,7 @@
 			if (!hasWindowEntered && headerShell && bodyShell) {
 				hasWindowEntered = true;
 				markInitialLoadComplete();
-				gsap.from([headerShell, bodyShell], {
+				gsap.from([headerShell, navShell, bodyShell], {
 					y: 14,
 					opacity: 0,
 					duration: 0.34,
@@ -217,12 +218,14 @@
 			<div
 				class="flex w-full flex-col items-start space-y-2 p-4 sm:w-9/10 md:w-7/8 lg:w-7/10 xl:w-6/10"
 			>
-				<div
-					bind:this={headerShell}
-					class="bg-secondary text-primary w-full rounded-t-3xl px-4 py-8 shadow-[0_24px_60px_rgba(1,1,4,0.85)] md:w-10/12"
-				>
-					<h1 class="flex items-center justify-between">
-						<span class="font-playwrite-it-moderna text-3xl font-medium md:text-5xl lg:text-6xl">
+				<div bind:this={headerShell} class="text-primary w-full px-4 pt-8 pb-4 md:w-10/12 md:pb-6">
+					<h1
+						class="flex items-center justify-between max-md:-mx-4 max-md:-mb-2 max-md:px-4 max-md:pb-2"
+					>
+						<span
+							data-dither-ink
+							class="font-playwrite-it-moderna -mb-[0.45em] pb-[0.45em] text-3xl font-medium md:text-5xl lg:text-6xl"
+						>
 							toheeb eji
 							<span class="inline-flex items-baseline select-none">
 								<span bind:this={sparkleEl} class="inline-block">⋆</span><span
@@ -240,19 +243,25 @@
 									class="inline-block">°</span
 								>
 							</span>
-							<MobileSidebar {pages} {selected} />
 						</span>
+						<MobileSidebar {pages} {selected} />
 					</h1>
+				</div>
+				<!-- navbar, floating over the background like the name -->
+				<div bind:this={navShell} class="w-full px-2 max-md:mb-0 max-md:pb-2">
+					<div data-dither-ink class="w-fit">
+						<DesktopSidebar {pages} {selected} />
+					</div>
+					<div class="flex justify-center md:hidden">
+						<span data-dither-ink class="text-primary font-space-mono text-lg font-medium"
+							>{mobileTitle || selected}</span
+						>
+					</div>
 				</div>
 				<div
 					bind:this={bodyShell}
-					class="bg-secondary rounded-t-0 h-3/5 w-full space-y-2 rounded-b-3xl p-2 shadow-[0_24px_60px_rgba(1,1,4,0.85)] md:rounded-tr-3xl"
+					class="bg-secondary h-3/5 w-full space-y-2 rounded-3xl p-2 shadow-[0_24px_60px_rgba(1,1,4,0.85)]"
 				>
-					<!-- navbar -->
-					<DesktopSidebar {pages} {selected} />
-					<span class="text-primary font-space-mono block text-center text-lg font-medium md:hidden"
-						>{mobileTitle || selected}</span
-					>
 					<div
 						in:slide={{ axis: "y", delay: transitionDuration, duration: transitionDuration }}
 						out:slide={{ axis: "y", duration: transitionDuration }}

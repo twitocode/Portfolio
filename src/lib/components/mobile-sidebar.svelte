@@ -80,6 +80,7 @@
 	onclick={openMenu}
 	aria-label="Open navigation menu"
 	aria-expanded={open}
+	data-dither-ink
 	class="cursor-pointer text-white md:hidden"
 >
 	<IconHamburgerMenu class="text-3xl" />
