@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { staggerReveal } from "#lib/animations.js";
 	import ResumeModal from "#lib/components/resume/resume-modal.svelte";
 	import * as Card from "#lib/components/ui/card/index.js";
 	import IconArrowTopRight from "~icons/mdi/arrow-top-right";
@@ -32,6 +33,7 @@
 </script>
 
 <section
+	use:staggerReveal
 	class="bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-2.25 overflow-auto rounded-2xl p-2 md:grid-cols-2"
 >
 	<!-- Email -->
@@ -42,7 +44,7 @@
 			<div class="flex items-start justify-between gap-2">
 				<a href="mailto:{email}" class="flex min-w-0 items-center gap-3">
 					<span
-						class="bg-primary/15 text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
+						class=" text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
 					>
 						<IconEmail class="size-5" />
 					</span>
@@ -56,7 +58,7 @@
 				<button
 					type="button"
 					onclick={copyEmail}
-					class="hover:bg-primary/15 hover:text-primary font-space-mono inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-xs text-white/70"
+					class="hover: hover:text-primary font-space-mono inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-xs text-white/70"
 					aria-label="Copy email address"
 				>
 					{#if copied}
@@ -85,7 +87,7 @@
 				<div class="flex items-start justify-between gap-2">
 					<div class="flex min-w-0 items-center gap-3">
 						<span
-							class="bg-primary/15 text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
+							class=" text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
 						>
 							<IconGithub class="size-5" />
 						</span>
@@ -118,7 +120,7 @@
 				<div class="flex items-start justify-between gap-2">
 					<div class="flex min-w-0 items-center gap-3">
 						<span
-							class="bg-primary/15 text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
+							class=" text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
 						>
 							<IconLinkedin class="size-5" />
 						</span>
@@ -148,7 +150,7 @@
 						<div class="flex items-start justify-between gap-2">
 							<div class="flex min-w-0 items-center gap-3">
 								<span
-									class="bg-primary/15 text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
+									class=" text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
 								>
 									<IconResume class="size-5" />
 								</span>

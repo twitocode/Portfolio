@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { staggerReveal } from "#lib/animations.js";
 	import ExperienceCard from "#lib/components/experience.card.svelte";
 	import type { Experience } from "#lib/types.js";
 	import IconGithub from "~icons/mdi/github";
@@ -46,6 +47,7 @@
 </script>
 
 <section
+	use:staggerReveal
 	class="to-primary from-background bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-2.25 overflow-auto rounded-2xl p-2"
 >
 	{#each experiences as experience, i}

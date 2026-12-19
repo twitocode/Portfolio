@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { staggerReveal } from "#lib/animations.js";
 	import SkillCard from "#lib/components/skill-card.svelte";
 	import type { Skill } from "#lib/types.js";
 	import IconAccountGroup from "~icons/mdi/account-group";
@@ -129,6 +130,7 @@
 </script>
 
 <section
+	use:staggerReveal
 	class="to-primary from-background bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-3 overflow-auto rounded-2xl p-2 md:grid-cols-2"
 >
 	{#each skills as skill}

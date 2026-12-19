@@ -1,10 +1,22 @@
+<script lang="ts" module>
+	let hasWindowEntered = false;
+	let prevSelected: string | undefined;
+</script>
+
 <script lang="ts">
+	import {
+		centerOriginOnInk,
+		markInitialLoadComplete,
+		prefersReducedMotion,
+		scrambleText
+	} from "#lib/animations.js";
 	import DesktopSidebar from "#lib/components/desktop-sidebar.svelte";
 	import DitherBackground from "#lib/components/dither-background.svelte";
 	import MobileSidebar from "#lib/components/mobile-sidebar.svelte";
 	import { dev } from "$app/env";
 	import { page } from "$app/state";
 	import { inject, pageview } from "@vercel/analytics";
+	import { gsap } from "gsap";
 	import { slide } from "svelte/transition";
 	import "../app.css";
 
@@ -36,6 +48,155 @@
 
 	let transitionDuration = 400;
 	let selected = $derived(page.url.pathname.split("/")[1] || "home");
+
+	let headerShell: HTMLDivElement | undefined = $state();
+	let bodyShell: HTMLDivElement | undefined = $state();
+	let sparkleEl: HTMLSpanElement | undefined = $state();
+	let ringEl: HTMLSpanElement | undefined = $state();
+	let flowerEl: HTMLSpanElement | undefined = $state();
+	let twinkleEl: HTMLSpanElement | undefined = $state();
+	let degreeEl: HTMLSpanElement | undefined = $state();
+	let flowerSpin: gsap.core.Tween | undefined;
+	let mobileTitle = $state("");
+
+	// First-load window entrance (once) + subtle idle header charm animation
+	$effect(() => {
+		void data.url;
+		if (prefersReducedMotion()) {
+			hasWindowEntered = true;
+			markInitialLoadComplete();
+			return;
+		}
+
+		const ctx = gsap.context(() => {
+			if (!hasWindowEntered && headerShell && bodyShell) {
+				hasWindowEntered = true;
+				markInitialLoadComplete();
+				gsap.from([headerShell, bodyShell], {
+					y: 14,
+					opacity: 0,
+					duration: 0.34,
+					stagger: 0.06,
+					ease: "power3.out",
+					clearProps: "transform,opacity"
+				});
+			}
+
+			// ⋆ turns slowly the opposite way to the flower
+			if (sparkleEl) {
+				gsap.to(sparkleEl, { rotation: "-=360", duration: 14, ease: "none", repeat: -1 });
+			}
+
+			// ˚ bobs like it's floating
+			if (ringEl) {
+				gsap.fromTo(
+					ringEl,
+					{ y: 1.5 },
+					{ y: -2.5, duration: 2.4, ease: "sine.inOut", repeat: -1, yoyo: true, delay: 0.3 }
+				);
+			}
+
+			// ✿ slow idle spin (sped up on click via timeScale, so it never jumps)
+			if (flowerEl) {
+				flowerSpin = gsap.to(flowerEl, {
+					rotation: "+=360",
+					duration: 20,
+					ease: "none",
+					repeat: -1
+				});
+			}
+
+			// ˖ bobs out of phase with ˚
+			if (twinkleEl) {
+				gsap.fromTo(
+					twinkleEl,
+					{ y: -1.5 },
+					{ y: 2.5, duration: 2.8, ease: "sine.inOut", repeat: -1, yoyo: true, delay: 0.8 }
+				);
+			}
+
+			// ° drifts in a tiny orbit
+			if (degreeEl) {
+				gsap.to(degreeEl, {
+					keyframes: { x: [0, 2, 0, -2, 0], y: [0, -2, -4, -2, 0] },
+					easeEach: "sine.inOut",
+					duration: 4.5,
+					ease: "none",
+					repeat: -1
+				});
+			}
+		});
+
+		return () => {
+			ctx.revert();
+			flowerSpin = undefined;
+		};
+	});
+
+	// Keep every charm glyph rotating/scaling around its visual center
+	$effect(() => {
+		const glyphs = [sparkleEl, ringEl, flowerEl, twinkleEl, degreeEl].filter(
+			(el): el is HTMLSpanElement => !!el
+		);
+		const cleanups = glyphs.map(centerOriginOnInk);
+		return () => cleanups.forEach((cleanup) => cleanup());
+	});
+
+	// Quick monospace glyph scramble when mobile active route title changes
+	$effect(() => {
+		const current = selected;
+
+		if (prevSelected === undefined) {
+			prevSelected = current;
+			mobileTitle = current;
+			return;
+		}
+
+		if (prevSelected !== current) {
+			prevSelected = current;
+			const tween = scrambleText(
+				current,
+				(text) => {
+					mobileTitle = text;
+				},
+				0.16
+			);
+			return () => tween?.kill();
+		}
+	});
+
+	function spinFlower() {
+		if (!flowerEl || prefersReducedMotion()) return;
+
+		// Whirl the idle spin up, then let it coast back down to its lazy pace
+		if (flowerSpin) {
+			gsap
+				.timeline()
+				.to(flowerSpin, { timeScale: 45, duration: 0.08, ease: "power2.out" })
+				.to(flowerSpin, { timeScale: 1, duration: 1.1, ease: "power3.out" });
+		}
+		gsap.fromTo(
+			flowerEl,
+			{ scale: 1.28 },
+			{ scale: 1, duration: 0.35, ease: "elastic.out(1, 0.45)", overwrite: "auto" }
+		);
+
+		// The rest of the charm hops in a quick ripple outward from the flower
+		const neighbours = [ringEl, twinkleEl, sparkleEl, degreeEl].filter(Boolean);
+		gsap.fromTo(
+			neighbours,
+			{ yPercent: 0 },
+			{
+				yPercent: -28,
+				duration: 0.12,
+				ease: "power2.out",
+				yoyo: true,
+				repeat: 1,
+				stagger: 0.05,
+				overwrite: "auto"
+			}
+		);
+	}
 </script>
 
 <svelte:head>
@@ -57,22 +218,40 @@
 				class="flex w-full flex-col items-start space-y-2 p-4 sm:w-9/10 md:w-7/8 lg:w-7/10 xl:w-6/10"
 			>
 				<div
+					bind:this={headerShell}
 					class="bg-secondary text-primary w-full rounded-t-3xl px-4 py-8 shadow-[0_24px_60px_rgba(1,1,4,0.85)] md:w-10/12"
 				>
 					<h1 class="flex items-center justify-between">
-						<span class="font-playwrite-it-moderna text-3xl font-medium md:text-5xl lg:text-6xl"
-							>toheeb eji ⋆˚✿˖°</span
-						>
-						<MobileSidebar {pages} {selected} />
+						<span class="font-playwrite-it-moderna text-3xl font-medium md:text-5xl lg:text-6xl">
+							toheeb eji
+							<span class="inline-flex items-baseline select-none">
+								<span bind:this={sparkleEl} class="inline-block">⋆</span><span
+									bind:this={ringEl}
+									class="inline-block">˚</span
+								><button
+									type="button"
+									onclick={spinFlower}
+									aria-label="Spin flower"
+									class="inline-block cursor-pointer border-0 bg-transparent p-0 text-inherit"
+								>
+									<span bind:this={flowerEl} class="inline-block">✿</span>
+								</button><span bind:this={twinkleEl} class="inline-block">˖</span><span
+									bind:this={degreeEl}
+									class="inline-block">°</span
+								>
+							</span>
+							<MobileSidebar {pages} {selected} />
+						</span>
 					</h1>
 				</div>
 				<div
+					bind:this={bodyShell}
 					class="bg-secondary rounded-t-0 h-3/5 w-full space-y-2 rounded-b-3xl p-2 shadow-[0_24px_60px_rgba(1,1,4,0.85)] md:rounded-tr-3xl"
 				>
 					<!-- navbar -->
 					<DesktopSidebar {pages} {selected} />
 					<span class="text-primary font-space-mono block text-center text-lg font-medium md:hidden"
-						>{selected}</span
+						>{mobileTitle || selected}</span
 					>
 					<div
 						in:slide={{ axis: "y", delay: transitionDuration, duration: transitionDuration }}

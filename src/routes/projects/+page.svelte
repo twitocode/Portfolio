@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { staggerReveal } from "#lib/animations.js";
 	import ProjectCard from "#lib/components/project-card.svelte";
 	import type { Project } from "#lib/types.js";
 
@@ -220,6 +221,7 @@
 </script>
 
 <section
+	use:staggerReveal
 	class="to-primary from-background bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-y-2.25 overflow-auto rounded-2xl p-2 md:grid-cols-2 md:gap-2.25"
 >
 	{#each projects as project (project.title)}

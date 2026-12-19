@@ -1,8 +1,10 @@
 <script lang="ts">
+	import { staggerReveal } from "#lib/animations.js";
 	import earthHorizon from "#lib/assets/earth-horizon.webp";
 </script>
 
 <main
+	use:staggerReveal
 	class="bg-background flex h-auto max-h-[500px] w-full flex-col gap-4 overflow-auto rounded-2xl p-2"
 >
 	<!-- Dithered Earth horizon banner -->

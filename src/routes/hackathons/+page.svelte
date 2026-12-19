@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { staggerReveal } from "#lib/animations.js";
 	import HackathonCard from "#lib/components/hackathon-card.svelte";
 	import type { Hackathon } from "#lib/types.js";
 
@@ -45,6 +46,7 @@
 </script>
 
 <section
+	use:staggerReveal
 	class="to-primary from-background bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-2.25 overflow-auto rounded-2xl p-2"
 >
 	{#each hackathons as hackathon, i}

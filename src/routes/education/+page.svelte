@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { staggerReveal } from "#lib/animations.js";
 	import EducationCard from "#lib/components/education-card.svelte";
 	import type { Education } from "#lib/types.js";
 	import IconSchoolOutline from "~icons/mdi/school-outline";
@@ -35,6 +36,7 @@
 </script>
 
 <section
+	use:staggerReveal
 	class="to-primary from-background bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-2.25 overflow-auto rounded-2xl p-2"
 >
 	{#each schools as school, i}
