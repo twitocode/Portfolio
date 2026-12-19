@@ -99,7 +99,7 @@
 					<SelectionLayer
 						{documentId}
 						pageIndex={page.pageIndex}
-						textStyle={{ background: "rgba(39, 105, 170, 0.35)" }}
+						textStyle={{ background: "rgba(118, 131, 214, 0.35)" }}
 						selectionMenuSnippet={copyMenu}
 					/>
 				{/if}
