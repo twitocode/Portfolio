@@ -28,6 +28,10 @@
 	const SPAN = 1 + 2 * PAD;
 	const EDGE_FADE = 0.12;
 
+	// Privacy-hardened browsers (Brave, Helium, Firefox resistFingerprinting…) add a little random
+	// noise to getImageData; without a floor it dithers into a grid of stray dots around the planet
+	const NOISE_FLOOR = 12;
+
 	const PLANET_GAIN = 1.5;
 	const TRAIL_STEPS = 7;
 
@@ -317,7 +321,11 @@
 						SRC
 					);
 					const lum = new Uint8Array(SRC * SRC);
-					for (let i = 0; i < lum.length; i++) lum[i] = data[i * 4];
+					const scale = 255 / (255 - NOISE_FLOOR);
+					for (let i = 0; i < lum.length; i++) {
+						const v = data[i * 4] - NOISE_FLOOR;
+						lum[i] = v > 0 ? Math.round(v * scale) : 0;
+					}
 					return lum;
 				});
 
