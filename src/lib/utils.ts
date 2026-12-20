@@ -1,3 +1,4 @@
+import type { SkillLevel } from "#lib/types.js";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -27,6 +28,17 @@ const badgeWave = [0, 1, 2, 3, 4, 3, 2, 1];
 export function getThemeBadgeClass(index: number): string {
 	return themeBadgePalette[badgeWave[index % badgeWave.length]];
 }
+
+// Skills page: the shade means something, so it comes from the level, never the position.
+// Lightest = what you reach for every day; darkest = what you've used but would ramp up on.
+export const levelBadgeClass: Record<SkillLevel, string> = {
+	// a step brighter than the palette so it separates clearly from "comfortable"
+	daily: "bg-[#4b55a8] border-transparent text-white hover:bg-[#5560b4]",
+	comfortable: themeBadgePalette[2],
+	familiar: "bg-[#12143f] border-transparent text-white/75 hover:bg-[#1a1e4a]"
+};
+
+export const skillLevels: SkillLevel[] = ["daily", "comfortable", "familiar"];
 
 export const badgeColorMap: Record<string, string> = {
 	purple: "bg-purple-500 hover:bg-purple-600 text-white",

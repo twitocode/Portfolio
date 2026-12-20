@@ -145,8 +145,18 @@ export function scrollThumb(node: HTMLElement) {
 
 	// Content height changes (images loading, cards revealing) don't resize the container itself
 	const resizeObserver = new ResizeObserver(update);
-	resizeObserver.observe(node);
-	for (const child of node.children) resizeObserver.observe(child);
+	function observeChildren() {
+		resizeObserver.disconnect();
+		resizeObserver.observe(node);
+		for (const child of node.children) resizeObserver.observe(child);
+	}
+	observeChildren();
+	// Swapped-out content (tabs, filters, expanding rows) changes scrollHeight with no resize
+	const mutationObserver = new MutationObserver(() => {
+		observeChildren();
+		update();
+	});
+	mutationObserver.observe(node, { childList: true, subtree: true });
 	update();
 
 	return {
@@ -154,6 +164,7 @@ export function scrollThumb(node: HTMLElement) {
 			node.removeEventListener("scroll", update);
 			node.removeEventListener("revealend", update);
 			resizeObserver.disconnect();
+			mutationObserver.disconnect();
 			thumb.remove();
 			for (const shade of shades) shade.remove();
 		}

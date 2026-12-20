@@ -8,6 +8,11 @@ export function markInitialLoadComplete() {
 	initialLoadComplete = true;
 }
 
+/** Wait out the page slide-in on client navigation; nothing to wait for on first load */
+export function pageRevealDelay() {
+	return initialLoadComplete ? 0.42 : 0;
+}
+
 export function prefersReducedMotion(): boolean {
 	return (
 		typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -30,7 +35,7 @@ export function staggerReveal(node: HTMLElement, options: StaggerRevealOptions =
 		y = 10,
 		duration = 0.22,
 		stagger = 0.04,
-		delay = initialLoadComplete ? 0.42 : 0
+		delay = pageRevealDelay()
 	} = options;
 
 	const ctx = gsap.context(() => {
@@ -47,7 +52,7 @@ export function staggerReveal(node: HTMLElement, options: StaggerRevealOptions =
 			clearProps: "transform,opacity",
 			// The y offset briefly pushes content past the padding; let scrollThumb re-measure
 			onComplete: () => {
-				node.dispatchEvent(new CustomEvent("revealend"));
+				node.dispatchEvent(new CustomEvent("revealend", { bubbles: true }));
 			}
 		});
 	}, node);

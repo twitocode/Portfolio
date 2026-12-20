@@ -15,7 +15,7 @@
 			class="aspect-video w-full rounded-[7px] border border-white/10 object-cover"
 		/>
 	</Card.Content>
-	<Card.Header class="flex-1 px-4">
+	<Card.Header class="flex-1 content-start px-4">
 		<Card.Title class="font-space-mono flex items-center justify-between gap-2 text-xl">
 			<span class="tracking-tighter">{project.title}</span>
 			<div class="flex shrink-0 gap-2 pointer-coarse:gap-4">

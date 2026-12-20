@@ -41,8 +41,8 @@
 		"Projects",
 		"Experience",
 		"Education",
-		"Skills",
 		"Hackathons",
+		"Skills",
 		"Contact"
 	];
 
