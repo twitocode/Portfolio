@@ -10,6 +10,7 @@ export function markInitialLoadComplete() {
 
 /** Wait out the page slide-in on client navigation; nothing to wait for on first load */
 export function pageRevealDelay() {
+	// The page slides closed for 0.4s before the next one opens (see +layout.svelte)
 	return initialLoadComplete ? 0.42 : 0;
 }
 

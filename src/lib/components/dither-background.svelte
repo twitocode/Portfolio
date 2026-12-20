@@ -541,6 +541,74 @@
 			for (const star of pocketStars) {
 				drawStar(star, timeSeconds, 1);
 			}
+			if (!reducedMotion) drawMeteor(timeSeconds);
+		}
+
+		// Shooting star: a rare streak whose tail thins out through the same Bayer pattern as the
+		// clouds, so it reads as part of the dither rather than a smooth glow
+		const METEOR_PIXEL = 2;
+		const METEOR_SPEED = 620; // px / s
+		const METEOR_TAIL = 150; // px
+		interface Meteor {
+			x: number;
+			y: number;
+			dx: number;
+			dy: number;
+			start: number;
+			duration: number;
+		}
+		let meteor: Meteor | null = null;
+		let nextMeteorAt = 0;
+
+		function scheduleMeteor(now: number, first = false) {
+			nextMeteorAt = now + (first ? 5 + Math.random() * 7 : 18 + Math.random() * 22);
+		}
+
+		function spawnMeteor(now: number) {
+			const rightward = Math.random() < 0.5;
+			const angle = ((18 + Math.random() * 16) * Math.PI) / 180;
+			const distance = (0.45 + Math.random() * 0.3) * Math.max(width, 600);
+			meteor = {
+				x: rightward ? Math.random() * width * 0.55 : width * (0.45 + Math.random() * 0.55),
+				y: Math.random() * height * 0.4,
+				dx: Math.cos(angle) * (rightward ? 1 : -1),
+				dy: Math.sin(angle),
+				start: now,
+				duration: distance / METEOR_SPEED
+			};
+		}
+
+		function drawMeteor(now: number) {
+			if (!meteor) {
+				if (nextMeteorAt === 0) scheduleMeteor(now, true);
+				if (now >= nextMeteorAt) spawnMeteor(now);
+				if (!meteor) return;
+			}
+			const m = meteor;
+			const progress = (now - m.start) / m.duration;
+			if (progress >= 1 || progress < 0) {
+				meteor = null;
+				scheduleMeteor(now);
+				return;
+			}
+
+			// Grows in, burns out: the envelope thins the dither density, it never fades alpha
+			const envelope = Math.min(1, progress / 0.15) * Math.min(1, (1 - progress) / 0.3);
+			const travelled = progress * m.duration * METEOR_SPEED;
+			const tail = Math.min(travelled, METEOR_TAIL);
+			const headX = m.x + m.dx * travelled;
+			const headY = m.y + m.dy * travelled;
+
+			for (let d = 0; d <= tail; d += METEOR_PIXEL) {
+				const x = headX - m.dx * d;
+				const y = headY - m.dy * d;
+				const px = Math.round(x / METEOR_PIXEL);
+				const py = Math.round(y / METEOR_PIXEL);
+				const strength = (1 - d / METEOR_TAIL) ** 1.6 * envelope * avoidAt(x, y);
+				if (strength <= BAYER_8X8[py & 7][px & 7]) continue;
+				ctx!.fillStyle = d < 8 ? "rgba(236, 240, 255, 0.95)" : "rgba(196, 204, 246, 0.8)";
+				ctx!.fillRect(px * METEOR_PIXEL, py * METEOR_PIXEL, METEOR_PIXEL, METEOR_PIXEL);
+			}
 		}
 
 		function drawStar(s: Star, timeSeconds: number, fade: number) {

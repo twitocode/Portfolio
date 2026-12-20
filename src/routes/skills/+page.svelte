@@ -131,7 +131,7 @@
 			<span aria-hidden="true" class="max-sm:hidden"></span>
 			<div
 				data-reveal
-				class="font-space-mono flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/45"
+				class="font-space-mono flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/45 max-sm:justify-center"
 			>
 				{#each skillLevels as level (level)}
 					<span class="flex items-center gap-1.5">
