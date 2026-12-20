@@ -18,7 +18,7 @@
 	</li>
 {/snippet}
 
-<Card.Root class="w-full gap-2 space-y-0 rounded-lg border-0">
+<Card.Root class="w-full gap-2 space-y-0 rounded-2xl border-0">
 	<Card.Header>
 		<Card.Title
 			class={["flex flex-col justify-center", education.program ? "space-y-4" : "space-y-1"]}
@@ -27,7 +27,9 @@
 				<span class="font-space-mono flex items-center space-x-3">
 					<img src={education.imageUrl} alt="" class="max-h-5 min-h-5" />
 
-					<span class="sm:text-md text-sm lg:text-lg xl:text-xl tracking-tighter">{education.name}</span></span
+					<span class="sm:text-md text-sm tracking-tighter lg:text-lg xl:text-xl"
+						>{education.name}</span
+					></span
 				>
 				<span class="text-primary italic">{education.program}</span>
 			</span>

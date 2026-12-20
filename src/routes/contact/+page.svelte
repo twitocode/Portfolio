@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { scrollThumb } from "#lib/scroll-thumb.js";
 	import { staggerReveal } from "#lib/animations.js";
 	import ResumeModal from "#lib/components/resume/resume-modal.svelte";
 	import * as Card from "#lib/components/ui/card/index.js";
@@ -34,18 +35,17 @@
 
 <section
 	use:staggerReveal
-	class="bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-2.25 overflow-auto rounded-2xl p-2 md:grid-cols-2"
+	use:scrollThumb
+	class="bg-background no-scrollbar grid h-auto max-h-[500px] w-full grid-cols-1 gap-2.25 overflow-auto rounded-3xl p-2 md:grid-cols-2"
 >
 	<!-- Email -->
 	<Card.Root
-		class="group hover:bg-primary/10 gap-3 rounded-lg border-transparent bg-transparent py-4 shadow-none"
+		class="group hover:bg-primary/10 gap-3 rounded-2xl border-transparent bg-transparent py-4 shadow-none"
 	>
 		<Card.Header class="px-4">
 			<div class="flex items-start justify-between gap-2">
 				<a href="mailto:{email}" class="flex min-w-0 items-center gap-3">
-					<span
-						class=" text-primary flex size-10 shrink-0 items-center justify-center rounded-lg"
-					>
+					<span class=" text-primary flex size-10 shrink-0 items-center justify-center rounded-lg">
 						<IconEmail class="size-5" />
 					</span>
 					<span class="min-w-0">
@@ -81,7 +81,7 @@
 		class="group block"
 	>
 		<Card.Root
-			class="group-hover:bg-primary/10 h-full gap-3 rounded-lg border-transparent bg-transparent py-4 shadow-none"
+			class="group-hover:bg-primary/10 h-full gap-3 rounded-2xl border-transparent bg-transparent py-4 shadow-none"
 		>
 			<Card.Header class="px-4">
 				<div class="flex items-start justify-between gap-2">
@@ -114,7 +114,7 @@
 		class="group block"
 	>
 		<Card.Root
-			class="group-hover:bg-primary/10 h-full gap-3 rounded-lg border-transparent bg-transparent py-4 shadow-none"
+			class="group-hover:bg-primary/10 h-full gap-3 rounded-2xl border-transparent bg-transparent py-4 shadow-none"
 		>
 			<Card.Header class="px-4">
 				<div class="flex items-start justify-between gap-2">
@@ -144,7 +144,7 @@
 		{#snippet trigger(openModal)}
 			<button type="button" onclick={openModal} class="group block w-full cursor-pointer text-left">
 				<Card.Root
-					class="group-hover:bg-primary/10 h-full gap-3 rounded-lg border-transparent bg-transparent py-4 shadow-none"
+					class="group-hover:bg-primary/10 h-full gap-3 rounded-2xl border-transparent bg-transparent py-4 shadow-none"
 				>
 					<Card.Header class="px-4">
 						<div class="flex items-start justify-between gap-2">

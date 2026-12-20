@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { scrollThumb } from "#lib/scroll-thumb.js";
 	import { staggerReveal } from "#lib/animations.js";
 	import SkillCard from "#lib/components/skill-card.svelte";
 	import type { Skill } from "#lib/types.js";
@@ -131,7 +132,8 @@
 
 <section
 	use:staggerReveal
-	class="to-primary from-background bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-3 overflow-auto rounded-2xl p-2 md:grid-cols-2"
+	use:scrollThumb
+	class="to-primary from-background bg-background no-scrollbar grid h-auto max-h-[500px] w-full grid-cols-1 gap-3 overflow-auto rounded-3xl p-2 md:grid-cols-2"
 >
 	{#each skills as skill}
 		<div class="inline-block w-full break-inside-avoid">

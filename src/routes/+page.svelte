@@ -47,7 +47,7 @@
 </svelte:head>
 
 <section
-	class="to-primary from-background bg-background grid h-auto w-full grid-cols-1 gap-4 rounded-2xl px-2 pt-2 md:grid-cols-2"
+	class="to-primary from-background bg-background grid h-auto w-full grid-cols-1 gap-4 rounded-3xl px-2 pt-2 md:grid-cols-2"
 >
 	<div class="flex h-full w-full items-center justify-center">
 		<div bind:this={saturnEl}>

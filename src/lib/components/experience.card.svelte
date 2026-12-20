@@ -18,7 +18,7 @@
 	</li>
 {/snippet}
 
-<Card.Root class="w-full gap-2 space-y-0 rounded-lg border-0">
+<Card.Root class="w-full gap-2 space-y-0 rounded-2xl border-0">
 	<Card.Header>
 		<Card.Title
 			class={["flex flex-col justify-center", experience.title ? "space-y-4" : "space-y-1"]}
@@ -27,7 +27,9 @@
 				<span class="font-space-mono flex items-center justify-between gap-3">
 					<span class="flex items-center space-x-3">
 						<img src={experience.imageUrl} alt="" class="max-h-5 min-h-5 rounded-[2px]" />
-          <span class="sm:text-md text-sm lg:text-lg xl:text-xl tracking-tighter">{experience.organization}</span>
+						<span class="sm:text-md text-sm tracking-tighter lg:text-lg xl:text-xl"
+							>{experience.organization}</span
+						>
 					</span>
 					{#if experience.links?.length}
 						<div class="flex gap-2 pointer-coarse:gap-4">

@@ -1,14 +1,16 @@
 <script lang="ts">
+	import { scrollThumb } from "#lib/scroll-thumb.js";
 	import { staggerReveal } from "#lib/animations.js";
 	import earthHorizon from "#lib/assets/earth-horizon.webp";
 </script>
 
 <main
 	use:staggerReveal
-	class="bg-background flex h-auto max-h-[500px] w-full flex-col gap-4 overflow-auto rounded-2xl p-2"
+	use:scrollThumb
+	class="bg-background no-scrollbar flex h-auto max-h-[500px] w-full flex-col gap-4 overflow-auto rounded-3xl p-2"
 >
 	<!-- Dithered Earth horizon banner -->
-	<div class="relative h-28 w-full shrink-0 overflow-hidden rounded-t-xl sm:h-36">
+	<div class="relative h-28 w-full shrink-0 overflow-hidden rounded-t-2xl sm:h-36">
 		<img
 			src={earthHorizon}
 			alt="Dithered orbital view of Earth's horizon"

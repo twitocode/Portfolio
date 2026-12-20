@@ -44,7 +44,11 @@ export function staggerReveal(node: HTMLElement, options: StaggerRevealOptions =
 			stagger,
 			delay,
 			ease: "power2.out",
-			clearProps: "transform,opacity"
+			clearProps: "transform,opacity",
+			// The y offset briefly pushes content past the padding; let scrollThumb re-measure
+			onComplete: () => {
+				node.dispatchEvent(new CustomEvent("revealend"));
+			}
 		});
 	}, node);
 

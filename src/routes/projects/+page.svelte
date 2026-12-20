@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { scrollThumb } from "#lib/scroll-thumb.js";
 	import { staggerReveal } from "#lib/animations.js";
 	import ProjectCard from "#lib/components/project-card.svelte";
 	import type { Project } from "#lib/types.js";
@@ -222,7 +223,8 @@
 
 <section
 	use:staggerReveal
-	class="to-primary from-background bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-y-2.25 overflow-auto rounded-2xl p-2 md:grid-cols-2 md:gap-2.25"
+	use:scrollThumb
+	class="to-primary from-background bg-background no-scrollbar grid h-auto max-h-[500px] w-full grid-cols-1 gap-y-2.25 overflow-auto rounded-3xl p-2 md:grid-cols-2 md:gap-2.25"
 >
 	{#each projects as project (project.title)}
 		<ProjectCard {project} />

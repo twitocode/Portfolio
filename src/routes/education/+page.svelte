@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { scrollThumb } from "#lib/scroll-thumb.js";
 	import { staggerReveal } from "#lib/animations.js";
 	import EducationCard from "#lib/components/education-card.svelte";
 	import type { Education } from "#lib/types.js";
@@ -37,7 +38,8 @@
 
 <section
 	use:staggerReveal
-	class="to-primary from-background bg-background grid h-auto max-h-[500px] w-full grid-cols-1 gap-2.25 overflow-auto rounded-2xl p-2"
+	use:scrollThumb
+	class="to-primary from-background bg-background no-scrollbar grid h-auto max-h-[500px] w-full grid-cols-1 gap-2.25 overflow-auto rounded-3xl p-2"
 >
 	{#each schools as school, i}
 		<span class="flex w-full flex-col items-center space-y-2">

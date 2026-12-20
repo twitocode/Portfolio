@@ -7,12 +7,12 @@
 	const { project }: { project: Project } = $props();
 </script>
 
-<Card.Root class="border-border/40 flex h-full flex-col gap-4 rounded-lg py-4">
-	<Card.Content class="px-4">
+<Card.Root class="border-border/40 flex h-full flex-col gap-4 rounded-2xl pt-2 pb-4">
+	<Card.Content class="px-2">
 		<img
 			src={project.image}
 			alt="{project.title} preview"
-			class="aspect-video w-full rounded-lg border border-white/10 object-cover"
+			class="aspect-video w-full rounded-[7px] border border-white/10 object-cover"
 		/>
 	</Card.Content>
 	<Card.Header class="flex-1 px-4">

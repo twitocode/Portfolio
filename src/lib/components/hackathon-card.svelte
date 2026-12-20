@@ -19,10 +19,13 @@
 	</li>
 {/snippet}
 
-<Card.Root class="w-full gap-2 space-y-0 rounded-lg border-0">
+<Card.Root class="w-full gap-2 space-y-0 rounded-2xl border-0">
 	<Card.Header>
 		<Card.Title
-			class={["flex flex-col justify-center tracking-tighter", hackathon.name ? "space-y-4" : "space-y-1"]}
+			class={[
+				"flex flex-col justify-center tracking-tighter",
+				hackathon.name ? "space-y-4" : "space-y-1"
+			]}
 		>
 			<span class="flex flex-col space-y-1">
 				<span class="font-space-mono flex items-center space-x-3">

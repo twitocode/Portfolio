@@ -260,7 +260,7 @@
 				</div>
 				<div
 					bind:this={bodyShell}
-					class="bg-secondary h-3/5 w-full space-y-2 rounded-3xl p-2 shadow-[0_24px_60px_rgba(1,1,4,0.85)]"
+					class="bg-secondary h-3/5 w-full space-y-2 rounded-[2rem] p-2 shadow-[0_24px_60px_rgba(1,1,4,0.85)]"
 				>
 					<div
 						in:slide={{ axis: "y", delay: transitionDuration, duration: transitionDuration }}
