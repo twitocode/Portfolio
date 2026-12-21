@@ -1,55 +1,12 @@
 <script lang="ts">
-	import { gsap } from "gsap";
-	import { pageRevealDelay, prefersReducedMotion } from "#lib/animations.js";
 	import type { Entry } from "#lib/data/history.js";
 	import IconTrophy from "~icons/mdi/trophy-outline";
 
 	let { entries }: { entries: Entry[] } = $props();
-
-	let list: HTMLOListElement;
-	let rail: HTMLSpanElement;
-
-	$effect(() => {
-		if (prefersReducedMotion()) return;
-		const start = pageRevealDelay();
-		const ctx = gsap.context(() => {
-			const items = list.querySelectorAll("[data-item]");
-			const dots = list.querySelectorAll("[data-dot]");
-			// The rail draws downward and each dot pops as the line reaches it
-			gsap.from(rail, {
-				scaleY: 0,
-				transformOrigin: "top",
-				duration: 0.45,
-				delay: start,
-				ease: "power2.out"
-			});
-			gsap.from(dots, {
-				scale: 0,
-				duration: 0.18,
-				delay: start,
-				stagger: 0.45 / Math.max(1, dots.length),
-				ease: "back.out(3)"
-			});
-			gsap.from(items, {
-				y: 8,
-				opacity: 0,
-				duration: 0.24,
-				delay: start,
-				stagger: 0.45 / Math.max(1, items.length),
-				ease: "power2.out",
-				clearProps: "transform,opacity",
-				onComplete: () => {
-					list.dispatchEvent(new CustomEvent("revealend", { bubbles: true }));
-				}
-			});
-		}, list);
-		return () => ctx.revert();
-	});
 </script>
 
-<ol bind:this={list} class="relative px-2 pb-2">
+<ol class="relative px-2 pb-2">
 	<span
-		bind:this={rail}
 		aria-hidden="true"
 		class="bg-primary/30 absolute top-5 bottom-6 left-[calc(0.5rem+7rem+0.75rem+0.5rem)] w-px max-sm:left-4"
 	></span>
@@ -61,9 +18,9 @@
 				>{entry.date}</time
 			>
 			<span class="flex justify-center pt-1.5">
-				<span data-dot class="bg-primary ring-background size-2.5 rounded-full ring-4"></span>
+				<span class="bg-primary ring-background size-2.5 rounded-full ring-4"></span>
 			</span>
-			<div data-item class="min-w-0 space-y-1.5">
+			<div class="min-w-0 space-y-1.5">
 				<!-- Title wraps; the logo and links sit in line-height boxes so they align with its first line -->
 				<div class="flex items-start gap-2.5">
 					<span class="flex h-6 shrink-0 items-center sm:h-7">

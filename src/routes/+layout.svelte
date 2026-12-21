@@ -12,6 +12,7 @@
 	} from "#lib/animations.js";
 	import DesktopSidebar from "#lib/components/desktop-sidebar.svelte";
 	import DitherBackground from "#lib/components/dither-background.svelte";
+	import IntroScreen from "#lib/components/intro-screen.svelte";
 	import MobileSidebar from "#lib/components/mobile-sidebar.svelte";
 	import { dev } from "$app/env";
 	import { page } from "$app/state";
@@ -212,6 +213,7 @@
 </svelte:head>
 
 <div class="dark font-inter bg-background relative h-screen w-screen overflow-hidden text-white">
+	<IntroScreen />
 	<DitherBackground />
 	{#key data.url}
 		<div class="relative z-10 flex h-full w-full items-center justify-center">
@@ -226,7 +228,7 @@
 							data-dither-ink
 							class="font-playwrite-it-moderna -mb-[0.45em] pb-[0.45em] text-3xl font-medium md:text-5xl lg:text-6xl"
 						>
-							toheeb eji
+							<span data-intro-name>toheeb eji</span>
 							<span class="inline-flex items-baseline select-none">
 								<span bind:this={sparkleEl} class="inline-block">⋆</span><span
 									bind:this={ringEl}

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { scrollThumb } from "#lib/scroll-thumb.js";
-	import { staggerReveal } from "#lib/animations.js";
 	import ResumeModal from "#lib/components/resume/resume-modal.svelte";
 	import * as Card from "#lib/components/ui/card/index.js";
 	import IconArrowTopRight from "~icons/mdi/arrow-top-right";
@@ -34,7 +33,6 @@
 </script>
 
 <section
-	use:staggerReveal
 	use:scrollThumb
 	class="bg-background no-scrollbar grid h-auto max-h-[500px] w-full grid-cols-1 gap-2.25 overflow-auto rounded-3xl p-2 md:grid-cols-2"
 >
